@@ -1710,6 +1710,101 @@ function ArduinoLockStage({ project }: StageProps) {
 /*                                   EXPORT                                   */
 /* -------------------------------------------------------------------------- */
 
+function KinexStage({ project }: { project: ProjectItem }) {
+  const modes = ['Boxing', 'Sports', '3D Avatar', 'Body', 'Hands', 'Reach', 'Reaction', 'Balance', 'Grab', 'Canvas'];
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-2xl bg-[#070709] p-6 text-white border border-orange-500/20 flex flex-col justify-between">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B1E] shadow-[0_0_12px_#FF6B1E]" />
+          <span className="font-mono text-xs uppercase tracking-widest text-orange-400">KINEX · MOTION LAB</span>
+        </div>
+        <span className="rounded-full bg-orange-500/15 px-3 py-1 font-mono text-[11px] text-orange-300">60 FPS · 4 CAMS</span>
+      </div>
+      <div className="my-4 grid grid-cols-5 gap-2">
+        {modes.map((m, i) => (
+          <div
+            key={m}
+            className={`rounded-lg px-2.5 py-2 text-center font-mono text-[11px] border ${
+              i === 0 ? 'bg-[#FF6B1E] text-black font-bold border-orange-400' : 'bg-white/5 text-white/75 border-white/10'
+            }`}
+          >
+            {m}
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
+        {project.metrics.map((m) => (
+          <div key={m.label}>
+            <div className="font-mono text-[10px] uppercase text-white/45">{m.label}</div>
+            <div className="text-lg font-bold text-[#FF6B1E]">{m.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AirDeployStage({ project }: { project: ProjectItem }) {
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-2xl bg-[#060B12] p-6 text-white border border-sky-500/20 flex flex-col justify-between">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-xs uppercase tracking-widest text-sky-400">AIRDEPLOY · WIRELESS IOS</span>
+        <span className="rounded-full bg-sky-500/15 px-3 py-1 font-mono text-[11px] text-sky-300">devicectl · READY</span>
+      </div>
+      <div className="my-4 space-y-2.5">
+        {['1. Discover iPhone over Wi-Fi', '2. Extract & Re-Sign .IPA Bundle', '3. Stream & Install via xcrun devicectl'].map((step) => (
+          <div key={step} className="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-3 border border-white/10 font-mono text-xs text-sky-100">
+            <span className="h-2 w-2 rounded-full bg-sky-400" />
+            <span>{step}</span>
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
+        {project.metrics.map((m) => (
+          <div key={m.label}>
+            <div className="font-mono text-[10px] uppercase text-white/45">{m.label}</div>
+            <div className="text-lg font-bold text-sky-400">{m.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function VeilStage({ project }: { project: ProjectItem }) {
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-2xl bg-[#090712] p-6 text-white border border-violet-500/20 flex flex-col justify-between">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-xs uppercase tracking-widest text-violet-400">VEIL · E2EE MESSAGING</span>
+        <span className="rounded-full bg-violet-500/15 px-3 py-1 font-mono text-[11px] text-violet-300">SIGNAL · RLS</span>
+      </div>
+      <div className="my-4 grid grid-cols-3 gap-2.5 text-center font-mono text-xs">
+        <div className="rounded-xl bg-white/5 p-3 border border-white/10">
+          <div className="text-violet-400 font-bold mb-1">iOS Client</div>
+          <div className="text-white/60 text-[10px]">Swift 6 + SQLCipher</div>
+        </div>
+        <div className="rounded-xl bg-violet-500/15 p-3 border border-violet-400/30">
+          <div className="text-violet-200 font-bold mb-1">Ciphertext</div>
+          <div className="text-violet-300/80 text-[10px]">libsignal E2EE</div>
+        </div>
+        <div className="rounded-xl bg-white/5 p-3 border border-white/10">
+          <div className="text-violet-400 font-bold mb-1">Relay</div>
+          <div className="text-white/60 text-[10px]">Supabase RLS</div>
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-4">
+        {project.metrics.map((m) => (
+          <div key={m.label}>
+            <div className="font-mono text-[10px] uppercase text-white/45">{m.label}</div>
+            <div className="text-lg font-bold text-violet-400">{m.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ProjectMotionStage({
   project,
   onOpenLightbox,
@@ -1718,6 +1813,12 @@ export function ProjectMotionStage({
   onOpenLightbox?: OpenLightbox;
 }) {
   switch (project.previewKind) {
+    case 'kinex':
+      return <KinexStage project={project} />;
+    case 'airdeploy':
+      return <AirDeployStage project={project} />;
+    case 'veil':
+      return <VeilStage project={project} />;
     case 'apogex':
       return <ApogexStage project={project} onOpenLightbox={onOpenLightbox} />;
     case 'flowscope':

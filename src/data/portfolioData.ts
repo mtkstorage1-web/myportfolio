@@ -1,6 +1,9 @@
 export type ProjectCategory = 'all' | 'game' | 'app' | 'web' | 'tool' | 'hardware';
 
 export type ProjectPreviewKind =
+  | 'kinex'
+  | 'airdeploy'
+  | 'veil'
   | 'apogex'
   | 'flowscope'
   | 'knowledge-explorer'
@@ -96,9 +99,9 @@ export const HERO_STATS = [
     detail: 'Year 1 Complete · Year 2 Active',
   },
   {
-    value: '07',
+    value: '10',
     label: 'Shipped Builds',
-    detail: '6 Software · 1 Hardware',
+    detail: '9 Software · 1 Hardware',
   },
 ];
 
@@ -139,8 +142,105 @@ export const HARDWARE_NODES: HardwareNode[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'apogex',
+    id: 'kinex',
     index: '01',
+    title: 'KINEX Motion Lab',
+    subtitle: 'Real-Time Multi-Camera Vision & 3D Avatar Motion Lab',
+    category: 'app',
+    categoryLabel: 'Native + Web App',
+    status: 'Live · Cloudflare Pages & macOS',
+    year: '2026',
+    offlineCapable: true,
+    accent: '#FF6B1E',
+    accentSoft: 'rgba(255, 107, 30, 0.10)',
+    previewKind: 'kinex',
+    summary:
+      'Real-time body and hand motion tracking lab spanning 10 interactive modes — Boxing, Sports Drills, 3D Avatar, Body, Hands, Reach, Reaction, Balance, Grab, and Air-Canvas — built for both web and native macOS.',
+    description:
+      'Engineered with a native SwiftUI + Apple Vision + SceneKit macOS app alongside a Cloudflare Pages web studio, KINEX fuses up to 4 synchronized cameras (including wireless phone cameras via WebRTC QR pairing) to drive 60 FPS skeleton tracking, 3D character retargeting, strike velocity detection, and posture diagnostics.',
+    highlights: [
+      '10 real-time tracking modes: Boxing strike HUD, Sports drill trainer with CSV export, 3D Avatar, Air-Canvas, Reaction, Balance, and Grab throw physics',
+      'Native macOS app built in Swift 5.9, SwiftUI, Apple Vision, and SceneKit with obsidian-and-orange UI',
+      '4-camera pose fusion with wireless iPhone/Android WebRTC pairing via instant QR room codes',
+    ],
+    stack: ['SwiftUI', 'Apple Vision', 'SceneKit', 'WebRTC', 'MediaPipe', 'Three.js', 'Cloudflare Pages'],
+    metrics: [
+      { label: 'Modes', value: '10 Live' },
+      { label: 'Tracking', value: '60 FPS' },
+      { label: 'Cameras', value: 'Up to 4' },
+    ],
+    links: [
+      { label: 'Open Live Lab', href: 'https://main.kinex-motion-lab.pages.dev/#lab', external: true },
+      { label: 'GitHub', href: 'https://github.com/mtkstorage1-web/KINEX', external: true },
+    ],
+  },
+  {
+    id: 'airdeploy',
+    index: '02',
+    title: 'AirDeploy',
+    subtitle: 'Native macOS Wireless iOS App Deployer',
+    category: 'tool',
+    categoryLabel: 'macOS Developer Tool',
+    status: 'Native SwiftUI · macOS',
+    year: '2026',
+    offlineCapable: true,
+    accent: '#0284C7',
+    accentSoft: 'rgba(2, 132, 199, 0.10)',
+    previewKind: 'airdeploy',
+    summary:
+      'Zero-friction macOS utility for discovering physical iPhones over Wi-Fi, signing IPA bundles, and deploying iOS builds wirelessly without opening Xcode.',
+    description:
+      'Built in native SwiftUI wrapping Apple xcrun devicectl and a lightweight Python IPA extraction and signing pipeline, AirDeploy turns multi-step iOS device provisioning into a single drag-and-deploy workflow with live device reachability status.',
+    highlights: [
+      'Live wireless & USB iPhone discovery powered directly by xcrun devicectl JSON telemetry',
+      'Automated IPA extraction, re-signing pipeline, and one-click physical device installation',
+      'Lightweight native macOS SwiftUI interface with zero Electron or web runtime overhead',
+    ],
+    stack: ['SwiftUI', 'macOS', 'xcrun devicectl', 'Python', 'iOS Code Signing'],
+    metrics: [
+      { label: 'Target', value: 'iOS Devices' },
+      { label: 'Transport', value: 'Wi-Fi / USB' },
+      { label: 'Runtime', value: 'Native Swift' },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/mtkstorage1-web/Code772', external: true },
+    ],
+  },
+  {
+    id: 'veil',
+    index: '03',
+    title: 'VEIL',
+    subtitle: 'End-to-End Encrypted iOS Messaging & Untrusted-Relay Architecture',
+    category: 'app',
+    categoryLabel: 'Security / Messaging',
+    status: 'Swift 6 · Supabase E2EE',
+    year: '2026',
+    offlineCapable: false,
+    accent: '#7C3AED',
+    accentSoft: 'rgba(124, 58, 237, 0.10)',
+    previewKind: 'veil',
+    summary:
+      'iOS-first end-to-end encrypted messaging client paired with an untrusted-relay Supabase backend, designed around Signal-protocol cryptography and encrypted local vaults.',
+    description:
+      'Architected in Swift 6 / SwiftUI with SQLCipher local storage, libsignal cryptographic primitives, and a hardened Supabase PostgreSQL Row-Level Security + Edge Functions relay, VEIL ships with full threat modeling, OWASP MASVS assessment, and strict client-side key boundaries.',
+    highlights: [
+      'Client-side E2EE architecture using libsignal primitives and encrypted SQLCipher local persistence',
+      'Untrusted-relay Supabase backend hardened with PostgreSQL RLS policies and Edge Functions',
+      'Documented threat model, privacy metadata matrix, and OWASP MASVS v2.1.0 security review',
+    ],
+    stack: ['Swift 6', 'SwiftUI', 'libsignal', 'SQLCipher', 'Supabase', 'PostgreSQL RLS'],
+    metrics: [
+      { label: 'Platform', value: 'iOS 16.2+' },
+      { label: 'Crypto', value: 'E2EE / Signal' },
+      { label: 'Backend', value: 'Untrusted Relay' },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/mtkstorage1-web/Code772', external: true },
+    ],
+  },
+  {
+    id: 'apogex',
+    index: '04',
     title: 'T-MINUS / Apogex',
     subtitle: '3D Space-to-Surface Action & Flag Warfare Game',
     category: 'game',
